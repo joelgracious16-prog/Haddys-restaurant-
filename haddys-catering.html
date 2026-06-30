@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Haddy's Catering Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --terra: #C4622D;
+  --terra-light: #E07A48;
+  --terra-pale: #F2C4A8;
+  --terra-wash: #FAF0E8;
+  --sage: #6B8C6B;
+  --sage-light: #8FAF8F;
+  --sage-pale: #D4E4D4;
+  --cream: #FDF8F2;
+  --warm-white: #FFFCF8;
+  --brown: #5C3D1E;
+  --brown-mid: #8B5E3C;
+  --brown-light: #C49A6C;
+  --charcoal: #2D2418;
+  --text: #3D2B1A;
+  --text-mid: #7A5A3A;
+  --text-light: #A8896A;
+  --border: rgba(196,98,45,0.15);
+  --shadow: 0 4px 24px rgba(93,61,30,0.10);
+  --shadow-lg: 0 16px 48px rgba(93,61,30,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* texture overlay */
+body::after {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ── HEADER ── */
+header {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background: rgba(253,248,242,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2rem;
+}
+.logo-wrap { display:flex; align-items:center; gap:0.8rem; }
+.logo-icon {
+  width:38px; height:38px; border-radius:50%;
+  background: linear-gradient(135deg, var(--terra), var(--terra-light));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; color:white; font-family:'DM Serif Display',serif;
+  box-shadow: 0 2px 12px rgba(196,98,45,0.3);
+  flex-shrink:0;
+}
+.logo-text {
+  font-family:'DM Serif Display',serif;
+  font-size:1.25rem;
+  color:var(--brown);
+  letter-spacing:0.5px;
+}
+.logo-text span { color:var(--terra); font-style:italic; }
+.header-nav { display:flex; gap:0.4rem; align-items:center; }
+.hn-btn {
+  background:none; border:none; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500;
+  letter-spacing:0.5px; color:var(--text-mid);
+  padding:0.4rem 0.9rem; border-radius:20px;
+  transition:all 0.25s;
+}
+.hn-btn:hover { color:var(--terra); background:var(--terra-wash); }
+.hn-btn.pill {
+  background:var(--terra); color:white;
+  box-shadow:0 2px 10px rgba(196,98,45,0.25);
+}
+.hn-btn.pill:hover { background:var(--terra-light); color:white; }
+#hUserTag {
+  font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:500;
+  color:var(--terra); background:var(--terra-wash);
+  padding:0.3rem 0.8rem; border-radius:20px;
+  border:1px solid var(--terra-pale);
+}
+
+/* ── PAGES ── */
+.hpage { display:none; }
+.hpage.active { display:block; }
+
+/* ── AUTH ── */
+#hAuthPage {
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:5rem 1rem 2rem;
+  position:relative; z-index:1;
+  background:
+    radial-gradient(ellipse 60% 60% at 10% 90%, rgba(107,140,107,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 10%, rgba(196,98,45,0.10) 0%, transparent 60%),
+    var(--cream);
+}
+/* decorative blobs */
+#hAuthPage::before {
+  content:''; position:absolute;
+  width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle, rgba(196,98,45,0.08), transparent);
+  top:-50px; right:-80px; pointer-events:none;
+}
+.auth-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  width:100%; max-width:860px;
+  background:var(--warm-white);
+  border-radius:24px;
+  box-shadow:var(--shadow-lg), 0 0 0 1px var(--border);
+  overflow:hidden;
+}
+@media(max-width:640px){.auth-wrap{grid-template-columns:1fr;}}
+.auth-brand {
+  background:linear-gradient(150deg, var(--terra) 0%, #A84E22 60%, var(--brown) 100%);
+  padding:3rem 2rem;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; position:relative; overflow:hidden;
+}
+.auth-brand::before {
+  content:''; position:absolute;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(255,255,255,0.05);
+  bottom:-60px; left:-60px;
+}
+.auth-brand::after {
+  content:''; position:absolute;
+  width:120px; height:120px; border-radius:50%;
+  background:rgba(255,255,255,0.07);
+  top:-30px; right:-30px;
+}
+.brand-emblem {
+  width:72px; height:72px; border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem; margin-bottom:1.5rem; position:relative; z-index:1;
+}
+.auth-brand h2 {
+  font-family:'DM Serif Display',serif; font-size:1.9rem; color:white;
+  line-height:1.2; margin-bottom:0.5rem; position:relative; z-index:1;
+}
+.auth-brand h2 em { font-style:italic; color:var(--terra-pale); }
+.auth-brand p {
+  font-size:0.85rem; color:rgba(255,255,255,0.65);
+  line-height:1.6; position:relative; z-index:1; max-width:200px;
+}
+.auth-brand-tags {
+  display:flex; flex-wrap:wrap; gap:0.4rem; justify-content:center;
+  margin-top:1.5rem; position:relative; z-index:1;
+}
+.auth-brand-tag {
+  font-size:0.65rem; letter-spacing:1px; text-transform:uppercase;
+  background:rgba(255,255,255,0.12); color:rgba(255,255,255,0.8);
+  padding:0.25rem 0.7rem; border-radius:20px; border:1px solid rgba(255,255,255,0.15);
+}
+.auth-form-side { padding:2.5rem; }
+.auth-tabs2 { display:flex; gap:0.5rem; margin-bottom:2rem; }
+.atab {
+  flex:1; padding:0.6rem; text-align:center; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:500;
+  border-radius:10px; border:1px solid transparent; transition:all 0.25s;
+  background:none; color:var(--text-light);
+}
+.atab.active { background:var(--terra-wash); border-color:var(--terra-pale); color:var(--terra); font-weight:600; }
+.fg { margin-bottom:1.2rem; }
+.fg label {
+  display:block; font-size:0.7rem; font-weight:600;
+  letter-spacing:0.8px; text-transform:uppercase;
+  color:var(--text-light); margin-bottom:0.4rem;
+}
+.fg input {
+  width:100%; padding:0.75rem 1rem;
+  background:var(--terra-wash);
+  border:1.5px solid transparent;
+  border-radius:10px;
+  font-family:'DM Sans',sans-serif; font-size:0.92rem;
+  color:var(--text); outline:none; transition:all 0.25s;
+}
+.fg input:focus {
+  border-color:var(--terra);
+  background:white;
+  box-shadow:0 0 0 3px rgba(196,98,45,0.08);
+}
+.fg input::placeholder { color:var(--text-light); opacity:0.7; }
+.abtn {
+  width:100%; padding:0.85rem;
+  background:linear-gradient(135deg, var(--terra), var(--terra-light));
+  border:none; border-radius:10px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:600;
+  color:white; letter-spacing:0.3px;
+  box-shadow:0 4px 16px rgba(196,98,45,0.3);
+  transition:all 0.25s;
+}
+.abtn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(196,98,45,0.35); }
+.amsg { margin-top:0.8rem; font-size:0.78rem; text-align:center; min-height:1rem; }
+.amsg.err { color:#c0392b; }
+.amsg.ok { color:var(--sage); }
+.auth-switch { margin-top:1.2rem; text-align:center; font-size:0.82rem; color:var(--text-light); }
+.auth-switch a { color:var(--terra); text-decoration:none; font-weight:500; }
+
+/* ── MAIN APP ── */
+#hMainApp { padding-top:68px; position:relative; z-index:1; }
+
+/* ── HERO ── */
+.h-hero {
+  padding:4rem 2rem 3rem;
+  text-align:center;
+  background:linear-gradient(180deg, var(--terra-wash) 0%, var(--cream) 100%);
+  position:relative; overflow:hidden;
+}
+.h-hero::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 40% 60% at 5% 50%, rgba(107,140,107,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 95% 20%, rgba(196,98,45,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.h-hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  color:var(--terra); background:var(--terra-wash);
+  border:1px solid var(--terra-pale); border-radius:20px;
+  padding:0.35rem 1.2rem; margin-bottom:1.5rem;
+}
+.h-hero h1 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,5.5vw,4rem);
+  color:var(--brown); line-height:1.15;
+  margin-bottom:0.8rem;
+}
+.h-hero h1 em { color:var(--terra); }
+.h-hero p {
+  font-family:'Libre Baskerville',serif;
+  font-style:italic; font-size:1.05rem;
+  color:var(--text-mid); max-width:480px; margin:0 auto 1.5rem;
+  line-height:1.7;
+}
+.hero-pills { display:flex; justify-content:center; gap:0.6rem; flex-wrap:wrap; }
+.hero-pill {
+  font-size:0.72rem; font-weight:500; letter-spacing:0.5px;
+  padding:0.35rem 1rem; border-radius:20px;
+  background:white; border:1px solid var(--border);
+  color:var(--text-mid); box-shadow:var(--shadow);
+}
+
+/* ── NAV TABS ── */
+.h-nav-tabs {
+  display:flex; justify-content:center; gap:0.4rem;
+  padding:1.5rem 1rem; flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  background:white; position:sticky; top:68px; z-index:100;
+  box-shadow:0 2px 8px rgba(93,61,30,0.04);
+}
+.hntab {
+  padding:0.55rem 1.4rem; border-radius:20px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500;
+  letter-spacing:0.3px; border:1.5px solid transparent;
+  color:var(--text-mid); transition:all 0.25s; background:none;
+}
+.hntab:hover { color:var(--terra); background:var(--terra-wash); }
+.hntab.active {
+  background:var(--terra); color:white;
+  box-shadow:0 2px 10px rgba(196,98,45,0.25);
+}
+
+/* ── SECTIONS ── */
+.hsection { display:none; padding:2rem 1rem 5rem; }
+.hsection.active { display:block; }
+
+/* ── MENU ── */
+.menu-wrap { max-width:1080px; margin:0 auto; }
+.menu-cat-head {
+  display:flex; align-items:center; gap:1rem;
+  margin:2.5rem 0 1.2rem;
+}
+.menu-cat-head .cat-icon {
+  width:42px; height:42px; border-radius:12px;
+  background:linear-gradient(135deg, var(--terra-wash), var(--terra-pale));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; flex-shrink:0;
+  border:1px solid var(--terra-pale);
+}
+.menu-cat-head h3 {
+  font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--brown);
+}
+.menu-cat-head .cat-line { flex:1; height:1px; background:var(--border); }
+.mgrid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:1rem;
+}
+.mcard {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px; padding:1.3rem;
+  transition:all 0.3s; position:relative;
+  box-shadow:0 2px 8px rgba(93,61,30,0.05);
+}
+.mcard:hover {
+  box-shadow:var(--shadow-lg);
+  border-color:var(--terra-pale);
+  transform:translateY(-2px);
+}
+.mcard-badge {
+  position:absolute; top:1rem; right:1rem;
+  font-size:0.6rem; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  padding:0.2rem 0.6rem; border-radius:10px;
+  background:var(--sage-pale); color:var(--sage);
+}
+.mcard-name {
+  font-family:'DM Serif Display',serif; font-size:1.05rem; color:var(--brown);
+  margin-bottom:0.3rem; padding-right:3rem;
+}
+.mcard-desc { font-size:0.83rem; color:var(--text-mid); margin-bottom:1rem; line-height:1.55; }
+.mcard-foot { display:flex; justify-content:space-between; align-items:center; }
+.mcard-price {
+  font-family:'Libre Baskerville',serif; font-weight:700;
+  font-size:0.95rem; color:var(--terra);
+}
+.mcard-price span { font-size:0.7rem; font-weight:400; color:var(--text-light); }
+.hadd-btn {
+  padding:0.4rem 1.1rem;
+  background:var(--terra); color:white;
+  border:none; border-radius:20px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.72rem; font-weight:600;
+  transition:all 0.25s;
+}
+.hadd-btn:hover { background:var(--terra-light); transform:scale(1.04); }
+
+/* ── CART ── */
+.hcart-wrap { max-width:680px; margin:0 auto; }
+.section-head {
+  margin-bottom:1.5rem; padding-bottom:1rem;
+  border-bottom:2px solid var(--terra-pale);
+}
+.section-head h2 {
+  font-family:'DM Serif Display',serif; font-size:2rem; color:var(--brown);
+}
+.section-head p { font-size:0.88rem; color:var(--text-mid); margin-top:0.2rem; }
+.hcart-empty {
+  text-align:center; padding:4rem 2rem;
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:1.3rem; color:var(--text-light);
+}
+.hcitem {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 1.2rem;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px; margin-bottom:0.7rem;
+  box-shadow:0 1px 4px rgba(93,61,30,0.05);
+}
+.hcitem-name { font-family:'DM Serif Display',serif; font-size:0.98rem; color:var(--brown); }
+.hcitem-sub { font-size:0.75rem; color:var(--text-light); margin-top:0.1rem; }
+.hcitem-price { font-family:'Libre Baskerville',serif; font-weight:700; color:var(--terra); font-size:0.9rem; }
+.hc-remove {
+  background:none; border:none; cursor:pointer;
+  color:rgba(196,98,45,0.35); font-size:1rem; transition:0.2s; margin-left:0.8rem;
+}
+.hc-remove:hover { color:var(--terra); }
+.htotal-box {
+  background:linear-gradient(135deg, var(--terra-wash), white);
+  border:1px solid var(--terra-pale);
+  border-radius:16px; padding:1.4rem; margin-top:1rem;
+}
+.htotal-row { display:flex; justify-content:space-between; padding:0.35rem 0; font-size:0.9rem; }
+.htotal-row.big { border-top:1.5px solid var(--terra-pale); margin-top:0.5rem; padding-top:0.8rem; }
+.htotal-row.big span { font-family:'DM Serif Display',serif; font-size:1.2rem; color:var(--terra); }
+.hpay-box {
+  background:white;
+  border:1.5px solid var(--sage-pale);
+  border-radius:14px; padding:1.3rem 1.5rem; margin-top:1.2rem;
+  position:relative; overflow:hidden;
+}
+.hpay-box::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background:linear-gradient(180deg, var(--sage), var(--sage-light));
+}
+.hpay-box h4 {
+  font-family:'DM Sans',sans-serif; font-size:0.68rem;
+  font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--sage); margin-bottom:0.8rem;
+}
+.hpay-box p { font-size:0.9rem; color:var(--text-mid); margin-bottom:0.3rem; }
+.hpay-phone {
+  font-family:'Libre Baskerville',serif; font-weight:700;
+  font-size:1.3rem; color:var(--brown); letter-spacing:1px;
+}
+.hdetails-form { margin-top:1.5rem; }
+.hdetails-form h4 {
+  font-size:0.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--terra); margin-bottom:1rem;
+}
+.fgrow { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:480px){.fgrow{grid-template-columns:1fr;}}
+.horder-btn {
+  width:100%; margin-top:1.5rem; padding:1rem;
+  background:linear-gradient(135deg, var(--terra), var(--terra-light));
+  border:none; border-radius:12px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:700;
+  color:white; letter-spacing:0.3px;
+  box-shadow:0 4px 20px rgba(196,98,45,0.3);
+  transition:all 0.3s;
+}
+.horder-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(196,98,45,0.35); }
+
+/* ── RECORDS ── */
+.hrec-wrap { max-width:860px; margin:0 auto; }
+.hrec-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; }
+.hrec-clear {
+  padding:0.45rem 1rem;
+  background:none; border:1px solid rgba(192,57,43,0.3);
+  border-radius:8px; cursor:pointer;
+  font-size:0.72rem; font-weight:600; letter-spacing:0.5px;
+  color:#c0392b; transition:0.25s;
+}
+.hrec-clear:hover { background:rgba(192,57,43,0.06); }
+.hrec-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px; padding:1.4rem; margin-bottom:1rem;
+  box-shadow:0 2px 8px rgba(93,61,30,0.05);
+  position:relative; overflow:hidden;
+}
+.hrec-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--terra), var(--terra-light), var(--sage-light));
+}
+.hrec-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem; }
+.hrec-id { font-size:0.7rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--terra); }
+.hrec-date { font-size:0.72rem; color:var(--text-light); }
+.hrec-customer { font-family:'DM Serif Display',serif; font-size:1.05rem; color:var(--brown); margin-bottom:0.3rem; }
+.hrec-addr { font-size:0.82rem; color:var(--text-mid); margin-bottom:0.5rem; }
+.hrec-items { font-size:0.85rem; color:var(--text-light); font-style:italic; margin-bottom:0.8rem; line-height:1.6; }
+.hrec-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+.hrec-total { font-family:'Libre Baskerville',serif; font-weight:700; font-size:1rem; color:var(--terra); }
+.hrec-badge {
+  font-size:0.65rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  padding:0.25rem 0.8rem; border-radius:20px;
+  background:rgba(107,140,107,0.1); border:1px solid rgba(107,140,107,0.3);
+  color:var(--sage);
+}
+.hrec-empty {
+  text-align:center; padding:4rem 2rem;
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:1.2rem; color:var(--text-light);
+}
+
+/* ── TOAST ── */
+.htoast {
+  position:fixed; bottom:2rem; right:2rem; z-index:999;
+  background:var(--brown);
+  border-radius:12px; padding:0.9rem 1.4rem;
+  font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500;
+  color:var(--terra-pale);
+  box-shadow:var(--shadow-lg);
+  transform:translateY(80px); opacity:0;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  max-width:280px;
+}
+.htoast.show { transform:translateY(0); opacity:1; }
+
+/* ── SCROLL FADE ── */
+.sfade { opacity:0; transform:translateY(16px); transition:all 0.45s ease; }
+.sfade.in { opacity:1; transform:none; }
+
+/* ── responsive header ── */
+@media(max-width:520px){
+  .logo-text { font-size:1rem; }
+  .hn-btn { font-size:0.65rem; padding:0.3rem 0.6rem; }
+  header { padding:0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">H</div>
+    <div class="logo-text">Haddy's <span>Catering</span></div>
+  </div>
+  <div class="header-nav">
+    <span id="hUserTag" style="display:none"></span>
+    <button class="hn-btn" id="hMenuBtn" onclick="hShow('menu')" style="display:none">Menu</button>
+    <button class="hn-btn" id="hCartBtn" onclick="hShow('cart')" style="display:none">Cart <span id="hCartCount"></span></button>
+    <button class="hn-btn" id="hRecBtn" onclick="hShow('records')" style="display:none">Records</button>
+    <button class="hn-btn pill" id="hSignOutBtn" onclick="hSignOut()" style="display:none">Sign Out</button>
+  </div>
+</header>
+
+<!-- AUTH PAGE -->
+<div id="hAuthPage" class="hpage active" style="display:flex">
+  <div class="auth-wrap">
+    <!-- Brand side -->
+    <div class="auth-brand">
+      <div class="brand-emblem">🍽️</div>
+      <h2>Haddy's<br/><em>Catering Services</em></h2>
+      <p>Delicious, home-crafted meals delivered with love and care</p>
+      <div class="auth-brand-tags">
+        <span class="auth-brand-tag">Kampala</span>
+        <span class="auth-brand-tag">Events</span>
+        <span class="auth-brand-tag">Daily Meals</span>
+        <span class="auth-brand-tag">Catering</span>
+      </div>
+    </div>
+    <!-- Form side -->
+    <div class="auth-form-side">
+      <div class="auth-tabs2">
+        <button class="atab active" id="hSiTab" onclick="hSwitchTab('si')">Sign In</button>
+        <button class="atab" id="hRegTab" onclick="hSwitchTab('reg')">Register</button>
+      </div>
+
+      <!-- Sign In -->
+      <div id="hSiForm">
+        <div class="fg"><label>Email</label><input type="email" id="hSiEmail" placeholder="you@example.com"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="hSiPass" placeholder="••••••••"/></div>
+        <button class="abtn" onclick="hSignIn()">Sign In to Order</button>
+        <div class="amsg" id="hSiMsg"></div>
+        <div class="auth-switch">Don't have an account? <a href="#" onclick="hSwitchTab('reg');return false;">Register</a></div>
+      </div>
+
+      <!-- Register -->
+      <div id="hRegForm" style="display:none">
+        <div class="fg"><label>Full Name</label><input type="text" id="hRegName" placeholder="Your full name"/></div>
+        <div class="fg"><label>Email</label><input type="email" id="hRegEmail" placeholder="you@example.com"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="hRegPhone" placeholder="07XX XXX XXX"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="hRegPass" placeholder="Min. 6 characters"/></div>
+        <button class="abtn" onclick="hRegister()">Create My Account</button>
+        <div class="amsg" id="hRegMsg"></div>
+        <div class="auth-switch">Already registered? <a href="#" onclick="hSwitchTab('si');return false;">Sign In</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="hMainApp" class="hpage" style="display:none">
+
+  <!-- Hero -->
+  <div class="h-hero">
+    <div class="h-hero-eyebrow">🌿 Fresh · Wholesome · Made with Love</div>
+    <h1>Haddy's<br/><em>Catering Services</em></h1>
+    <p>From intimate family meals to grand celebrations — we cook it all with heart.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">📍 Kampala, Uganda</span>
+      <span class="hero-pill">🎉 Events & Daily</span>
+      <span class="hero-pill">📞 Mobile Money Accepted</span>
+    </div>
+  </div>
+
+  <!-- Sticky tabs -->
+  <div class="h-nav-tabs">
+    <button class="hntab active" onclick="hShow('menu')">Our Menu</button>
+    <button class="hntab" onclick="hShow('cart')">My Order</button>
+    <button class="hntab" onclick="hShow('records')">My Records</button>
+  </div>
+
+  <!-- MENU SECTION -->
+  <div id="menuSection" class="hsection active">
+    <div class="menu-wrap" id="hMenuContainer"></div>
+  </div>
+
+  <!-- CART SECTION -->
+  <div id="cartSection" class="hsection">
+    <div class="hcart-wrap">
+      <div class="section-head">
+        <h2>Your Order</h2>
+        <p>Review your selections before confirming</p>
+      </div>
+      <div id="hCartItems"></div>
+      <div id="hCartSummary" style="display:none">
+        <div class="htotal-box">
+          <div class="htotal-row">
+            <span style="color:var(--text-light)">Subtotal</span>
+            <span id="hSubtotal" style="font-weight:600;color:var(--text)"></span>
+          </div>
+          <div class="htotal-row">
+            <span style="color:var(--text-light)">Service</span>
+            <span style="color:var(--sage);font-weight:500">Free</span>
+          </div>
+          <div class="htotal-row big">
+            <span>Total to Pay</span>
+            <span id="hTotal"></span>
+          </div>
+        </div>
+        <div class="hpay-box">
+          <h4>💳 Mobile Money Payment</h4>
+          <p>Send the total amount to:</p>
+          <p class="hpay-phone">0746 313 159</p>
+          <p style="margin-top:0.6rem;font-size:0.78rem;color:var(--text-light)">MTN / Airtel Money · Use your name as reference · Send exact amount shown above</p>
+        </div>
+        <div class="hdetails-form">
+          <h4>📦 Delivery Information</h4>
+          <div class="fgrow">
+            <div class="fg"><label>Full Name</label><input type="text" id="hOrdName" placeholder="Your name"/></div>
+            <div class="fg"><label>Phone</label><input type="tel" id="hOrdPhone" placeholder="07XX XXX XXX"/></div>
+          </div>
+          <div class="fg"><label>Delivery Address / Event Location</label><input type="text" id="hOrdAddr" placeholder="e.g. Ntinda, Kampala or Table 5"/></div>
+          <div class="fg"><label>Date & Time Needed</label><input type="text" id="hOrdTime" placeholder="e.g. Today 1pm or Sat 10th June 12pm"/></div>
+          <div class="fg"><label>Special Instructions</label><input type="text" id="hOrdNotes" placeholder="Dietary needs, extra spice, etc."/></div>
+        </div>
+        <button class="horder-btn" onclick="hPlaceOrder()">Confirm Order &amp; Pay via Mobile Money</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECORDS SECTION -->
+  <div id="recordsSection" class="hsection">
+    <div class="hrec-wrap">
+      <div class="hrec-header">
+        <div class="section-head" style="margin-bottom:0;border-bottom:none;padding-bottom:0">
+          <h2>Order History</h2>
+          <p>Your past orders with Haddy's</p>
+        </div>
+        <button class="hrec-clear" onclick="hClearRecs()">Clear Records</button>
+      </div>
+      <div id="hRecList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="htoast" id="hToast"></div>
+
+<script>
+// ══ MENU DATA ══
+const hMenu = [
+  { cat:'Breakfast & Morning Bites', icon:'🍳', items:[
+    { name:'Katogo Special', price:12000, desc:'Matooke with liver & g-nut sauce, slow-cooked', tag:'Popular' },
+    { name:'Rolex (Double Egg)', price:9000, desc:'Two-egg chapati roll with cabbage & tomato' },
+    { name:'Mandazi & Chai', price:6000, desc:'Freshly fried mandazi with spiced milk tea' },
+    { name:'Porridge & Groundnuts', price:5000, desc:'Thick millet porridge with roasted g-nuts' },
+  ]},
+  { cat:'Ugandan Home Meals', icon:'🍲', items:[
+    { name:'Matooke & Groundnut Stew', price:16000, desc:'Steamed green banana with rich peanut sauce' },
+    { name:'Luwombo (Chicken)', price:30000, desc:'Banana-leaf steamed chicken, traditional style', tag:'Signature' },
+    { name:'Posho & Beans', price:10000, desc:'White maize meal with slow-cooked red beans' },
+    { name:'Millet & G-nut Sauce', price:12000, desc:'Dark millet bread with homemade peanut stew' },
+    { name:'Sweet Potato & Fish Stew', price:18000, desc:'Boiled sweet potato with whole tilapia stew' },
+  ]},
+  { cat:'Catering / Event Packages', icon:'🎉', items:[
+    { name:'Party Rice Tray (serves 10)', price:85000, desc:'Spiced pilau rice, beef & salad – event ready', tag:'Event' },
+    { name:'BBQ Chicken Platter (serves 5)', price:75000, desc:'5 whole roasted chicken halves with kachumbari', tag:'Event' },
+    { name:'Matoke Buffet Set (serves 8)', price:60000, desc:'Large pot matooke + beans + g-nut sauce', tag:'Event' },
+    { name:'Rolex Station (30 pieces)', price:55000, desc:'Freshly made rolex rolls for events & parties', tag:'Event' },
+  ]},
+  { cat:'Grills & Proteins', icon:'🥩', items:[
+    { name:'Grilled Tilapia (whole)', price:38000, desc:'Chargrilled whole fish with onion & pepper' },
+    { name:'Beef Nyama Choma', price:45000, desc:'Charcoal-grilled beef strips, kachumbari side', tag:'Popular' },
+    { name:'Roasted Chicken Half', price:35000, desc:'Marinated & oven-roasted chicken, served with chips' },
+    { name:'Pork Muchomo (skewer)', price:22000, desc:'Juicy pork skewers, roadside-style seasoning' },
+  ]},
+  { cat:'Soups & Stews', icon:'🥘', items:[
+    { name:'Oxtail Soup', price:28000, desc:'Slow-simmered oxtail in rich bone broth', tag:'Signature' },
+    { name:'G-nut & Chicken Stew', price:22000, desc:'Creamy groundnut sauce with tender chicken' },
+    { name:'Vegetable Soup', price:12000, desc:'Seasonal vegetables in light tomato broth' },
+    { name:'Goat Meat Stew', price:32000, desc:'Braised goat with tomato, onion & local spices' },
+  ]},
+  { cat:'Snacks & Street Food', icon:'🥜', items:[
+    { name:'Samosa Plate (5 pcs)', price:9000, desc:'Crispy beef or veggie samosas, chilli dip' },
+    { name:'Chapati (3 pcs)', price:6000, desc:'Soft, flaky chapati, freshly made' },
+    { name:'Groundnut Paste (jar)', price:8000, desc:'Homemade creamy g-nut paste, 250g jar' },
+    { name:'Boiled Groundnuts (bag)', price:4000, desc:'Warm salted boiled peanuts' },
+  ]},
+  { cat:'Fresh Drinks', icon:'🥭', items:[
+    { name:'Fresh Passion Juice', price:6000, desc:'Squeezed passion fruit, chilled & sweet' },
+    { name:'Mango Juice (1L)', price:9000, desc:'Fresh mango blended, lightly sweetened' },
+    { name:'Tamarind Drink', price:5000, desc:'Sweet-sour tamarind water, chilled' },
+    { name:'Ginger Lemon Drink', price:5000, desc:'Fresh ginger, lemon & honey, served cold' },
+    { name:'Soda (bottle)', price:4000, desc:'Coke / Fanta / Sprite, ice-cold' },
+  ]},
+];
+
+// ══ STATE ══
+let hCart = [];
+let hUser = null;
+
+function hGetUsers(){ try{return JSON.parse(localStorage.getItem('hc_users')||'[]');}catch(e){return[];} }
+function hSaveUsers(u){ localStorage.setItem('hc_users',JSON.stringify(u)); }
+function hGetOrders(){ try{return JSON.parse(localStorage.getItem('hc_orders')||'[]');}catch(e){return[];} }
+function hSaveOrders(o){ localStorage.setItem('hc_orders',JSON.stringify(o)); }
+
+// ══ AUTH ══
+function hSwitchTab(t){
+  document.getElementById('hSiTab').classList.toggle('active',t==='si');
+  document.getElementById('hRegTab').classList.toggle('active',t==='reg');
+  document.getElementById('hSiForm').style.display=t==='si'?'block':'none';
+  document.getElementById('hRegForm').style.display=t==='reg'?'block':'none';
+}
+function hMsg(id,txt,type){ const el=document.getElementById(id); el.textContent=txt; el.className='amsg '+(type==='err'?'err':'ok'); }
+
+function hSignIn(){
+  const email=document.getElementById('hSiEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('hSiPass').value;
+  if(!email||!pass){hMsg('hSiMsg','Please fill in all fields','err');return;}
+  const users=hGetUsers();
+  const user=users.find(u=>u.email===email&&u.password===pass);
+  if(!user){hMsg('hSiMsg','Incorrect email or password','err');return;}
+  hUser=user; hEnterApp();
+}
+
+function hRegister(){
+  const name=document.getElementById('hRegName').value.trim();
+  const email=document.getElementById('hRegEmail').value.trim().toLowerCase();
+  const phone=document.getElementById('hRegPhone').value.trim();
+  const pass=document.getElementById('hRegPass').value;
+  if(!name||!email||!phone||!pass){hMsg('hRegMsg','Please fill in all fields','err');return;}
+  if(pass.length<6){hMsg('hRegMsg','Password needs at least 6 characters','err');return;}
+  const users=hGetUsers();
+  if(users.find(u=>u.email===email)){hMsg('hRegMsg','Email already registered','err');return;}
+  const user={id:'hu_'+Date.now(),name,email,phone,password:pass};
+  users.push(user); hSaveUsers(users);
+  hUser=user;
+  hMsg('hRegMsg','Welcome to Haddy\'s! 🎉','ok');
+  setTimeout(hEnterApp,900);
+}
+
+function hSignOut(){
+  hUser=null; hCart=[];
+  document.getElementById('hAuthPage').style.display='flex';
+  document.getElementById('hMainApp').style.display='none';
+  ['hUserTag','hMenuBtn','hCartBtn','hRecBtn','hSignOutBtn'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('hSiEmail').value='';
+  document.getElementById('hSiPass').value='';
+  document.getElementById('hSiMsg').textContent='';
+}
+
+function hEnterApp(){
+  document.getElementById('hAuthPage').style.display='none';
+  document.getElementById('hMainApp').style.display='block';
+  const t=document.getElementById('hUserTag');
+  t.textContent='Hi, '+hUser.name.split(' ')[0]+' 👋'; t.style.display='inline';
+  ['hMenuBtn','hCartBtn','hRecBtn','hSignOutBtn'].forEach(id=>document.getElementById(id).style.display='inline-block');
+  hBuildMenu();
+  hShow('menu');
+}
+
+// ══ NAV ══
+function hShow(sec){
+  document.querySelectorAll('.hsection').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.hntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(sec+'Section').classList.add('active');
+  const idx={menu:0,cart:1,records:2}[sec];
+  const tabs=document.querySelectorAll('.hntab');
+  if(tabs[idx]) tabs[idx].classList.add('active');
+  if(sec==='cart') hRenderCart();
+  if(sec==='records') hRenderRecs();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══ MENU ══
+function hBuildMenu(){
+  const c=document.getElementById('hMenuContainer');
+  c.innerHTML=hMenu.map(cat=>`
+    <div class="menu-cat-head sfade">
+      <div class="cat-icon">${cat.icon}</div>
+      <h3>${cat.cat}</h3>
+      <div class="cat-line"></div>
+    </div>
+    <div class="mgrid">
+      ${cat.items.map(item=>`
+        <div class="mcard sfade">
+          ${item.tag?`<div class="mcard-badge">${item.tag}</div>`:''}
+          <div class="mcard-name">${item.name}</div>
+          <div class="mcard-desc">${item.desc}</div>
+          <div class="mcard-foot">
+            <span class="mcard-price">UGX ${item.price.toLocaleString()} <span>/ serving</span></span>
+            <button class="hadd-btn" onclick="hAddToCart(${JSON.stringify(item.name)},${item.price})">+ Add</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+  hObserveFade();
+}
+
+function hObserveFade(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+  },{threshold:0.08});
+  document.querySelectorAll('.sfade').forEach(el=>io.observe(el));
+}
+
+// ══ CART ══
+function hAddToCart(name,price){
+  const ex=hCart.find(i=>i.name===name);
+  if(ex){ex.qty++;ex.total=ex.qty*price;}
+  else{hCart.push({name,price,qty:1,total:price});}
+  hUpdateCount();
+  hToastShow('Added: '+name);
+}
+
+function hUpdateCount(){
+  const n=hCart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('hCartCount').textContent=n>0?'('+n+')':'';
+}
+
+function hRenderCart(){
+  const ci=document.getElementById('hCartItems');
+  const cs=document.getElementById('hCartSummary');
+  if(hCart.length===0){
+    ci.innerHTML='<div class="hcart-empty">Your order is empty.<br><small style="font-size:0.85rem;opacity:0.6">Go to the menu and add items.</small></div>';
+    cs.style.display='none'; return;
+  }
+  ci.innerHTML=hCart.map((item,i)=>`
+    <div class="hcitem">
+      <div>
+        <div class="hcitem-name">${item.name}</div>
+        <div class="hcitem-sub">Qty ${item.qty} × UGX ${item.price.toLocaleString()}</div>
+      </div>
+      <div style="display:flex;align-items:center">
+        <span class="hcitem-price">UGX ${item.total.toLocaleString()}</span>
+        <button class="hc-remove" onclick="hRemove(${i})">✕</button>
+      </div>
+    </div>
+  `).join('');
+  const sub=hCart.reduce((s,i)=>s+i.total,0);
+  document.getElementById('hSubtotal').textContent='UGX '+sub.toLocaleString();
+  document.getElementById('hTotal').textContent='UGX '+sub.toLocaleString();
+  cs.style.display='block';
+  if(hUser){
+    document.getElementById('hOrdName').value=hUser.name||'';
+    document.getElementById('hOrdPhone').value=hUser.phone||'';
+  }
+}
+
+function hRemove(i){hCart.splice(i,1);hUpdateCount();hRenderCart();}
+
+// ══ ORDER ══
+function hPlaceOrder(){
+  const name=document.getElementById('hOrdName').value.trim();
+  const phone=document.getElementById('hOrdPhone').value.trim();
+  const addr=document.getElementById('hOrdAddr').value.trim();
+  const time=document.getElementById('hOrdTime').value.trim();
+  if(!name||!phone||!addr){hToastShow('Please fill in delivery details');return;}
+  if(hCart.length===0){hToastShow('Your cart is empty');return;}
+  const total=hCart.reduce((s,i)=>s+i.total,0);
+  const order={
+    id:'HCS-'+Date.now(),
+    userId:hUser.id,
+    userName:name,phone,
+    address:addr,
+    time:time||'ASAP',
+    notes:document.getElementById('hOrdNotes').value.trim(),
+    items:[...hCart],
+    total,
+    date:new Date().toLocaleString('en-UG',{dateStyle:'medium',timeStyle:'short'}),
+    status:'Confirmed'
+  };
+  const orders=hGetOrders();
+  orders.unshift(order);
+  hSaveOrders(orders);
+  hCart=[];
+  hUpdateCount();
+  hToastShow('Order confirmed! Pay UGX '+total.toLocaleString()+' to 0746313159 ✓');
+  setTimeout(()=>hShow('records'),1800);
+}
+
+// ══ RECORDS ══
+function hRenderRecs(){
+  const list=document.getElementById('hRecList');
+  const all=hGetOrders().filter(o=>o.userId===hUser.id);
+  if(all.length===0){
+    list.innerHTML='<div class="hrec-empty">No orders yet.<br><small style="opacity:0.5;font-size:0.82rem">Your order history will appear here.</small></div>';
+    return;
+  }
+  list.innerHTML=all.map(o=>`
+    <div class="hrec-card">
+      <div class="hrec-top">
+        <span class="hrec-id">${o.id}</span>
+        <span class="hrec-date">${o.date}</span>
+      </div>
+      <div class="hrec-customer">${o.userName}</div>
+      <div class="hrec-addr">📍 ${o.address} · 📞 ${o.phone} · 🕐 ${o.time}</div>
+      <div class="hrec-items">${o.items.map(i=>i.name+(i.qty>1?' ×'+i.qty:'')).join(' · ')}</div>
+      ${o.notes?`<div style="font-size:0.8rem;color:var(--text-light);margin-bottom:0.5rem;font-style:italic">Note: ${o.notes}</div>`:''}
+      <div class="hrec-foot">
+        <span class="hrec-total">UGX ${o.total.toLocaleString()}</span>
+        <span class="hrec-badge">✓ ${o.status}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function hClearRecs(){
+  if(!confirm('Clear all your order records?')) return;
+  hSaveOrders(hGetOrders().filter(o=>o.userId!==hUser.id));
+  hRenderRecs();
+  hToastShow('Records cleared');
+}
+
+// ══ TOAST ══
+let hTT;
+function hToastShow(msg){
+  const t=document.getElementById('hToast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(hTT);
+  hTT=setTimeout(()=>t.classList.remove('show'),3600);
+}
+</script>
+</body>
+</html>
